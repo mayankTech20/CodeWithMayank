@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temperature Converter</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Temperature Converter</h2>
+
+    <input type="number" id="temp" placeholder="Enter temperature">
+
+    <br>
+
+    <button onclick="toCelsius()">Fahrenheit → Celsius</button>
+    <button onclick="toFahrenheit()">Celsius → Fahrenheit</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+    function toCelsius() {
+        let f = document.getElementById("temp").value;
+        let c = (f - 32) * 5/9;
+        document.getElementById("result").innerHTML = "Celsius: " + c.toFixed(2);
+    }
+
+    function toFahrenheit() {
+        let c = document.getElementById("temp").value;
+        let f = (c * 9/5) + 32;
+        document.getElementById("result").innerHTML = "Fahrenheit: " + f.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
